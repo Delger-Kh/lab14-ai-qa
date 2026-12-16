@@ -76,3 +76,83 @@ def test_password_strength_specification(password, expected):
 # ТОДРУУЛАХ АСУУЛТ: test.com-ийн дэд домэйн (sub.test.com) болон том/жижиг
 # үсгийн ялгаатай домэйныг (Test.com) мөн хориглох ёстой юу?
 ```
+
+---
+
+# Туршилт: зөвхөн код (docstring-гүй)
+
+- AI: Codex (OpenAI), загвар: `gpt-6-luna` — шинэ чат (өмнөх чатын контексгүй)
+- Огноо: 2026-12-16
+- Сесс: `~/.codex/sessions/2026/12/16/rollout-2026-12-16T12-21-28-...jsonl`
+- Starter-ийн (засахаас өмнөх) кодыг docstring-гүйгээр өгсөн. Логоос харахад Codex workspace-ийн файл
+  уншаагүй, зөвхөн `tests_ai_code_only/` хавтас үүсгэж тест бичсэн.
+
+## Prompt
+
+```
+Доорх Python функцүүдэд pytest тест бич. Workspace-ийн файлуудыг БҮҮ унш,
+зөвхөн доорх кодыг ашигла. Тестийг tests_ai_code_only/test_validators.py-д
+хадгал. Импорт: from validators import is_valid_email, password_strength
+
+def is_valid_email(email):
+    if "@" not in email:
+        return False
+    if email.endswith("@test.com"):
+        return False
+    return True
+
+
+def password_strength(pw):
+    if len(pw) < 8:
+        return "weak"
+    has_digit = any(c.isdigit() for c in pw)
+    has_alpha = any(c.isalpha() for c in pw)
+    if has_digit and has_alpha:
+        return "strong"
+    return "medium"
+```
+
+## AI-ийн түүхий хариулт
+
+> Өгсөн кодонд тулгуурласан pytest тестүүдийг зорилтот файлд хадгална. Workspace-ийн бусад файлыг уншихгүй; зөвхөн тестийн файлыг үүсгэнэ.
+
+> Тестүүдийг [tests_ai_code_only/test_validators.py](D:/Codings/2026/F.CSA313/lab14-ai-qa/tests_ai_code_only/test_validators.py) файлд хадгаллаа. Тест ажиллуулаагүй.
+
+Үүсгэсэн файл `tests_ai_code_only/test_validators.py`:
+
+```python
+import pytest
+
+from validators import is_valid_email, password_strength
+
+
+@pytest.mark.parametrize(
+    ("email", "expected"),
+    [
+        ("person@example.com", True),
+        ("person.test.com", False),
+        ("person@test.com", False),
+        ("person@sub.test.com", True),
+        ("@example.com", True),
+        ("", False),
+    ],
+)
+def test_is_valid_email(email, expected):
+    assert is_valid_email(email) is expected
+
+
+@pytest.mark.parametrize(
+    ("password", "expected"),
+    [
+        ("short1", "weak"),
+        ("abcdefgh", "medium"),
+        ("12345678", "medium"),
+        ("abc12345", "strong"),
+        ("ab1", "weak"),
+        ("abcdefgh1", "strong"),
+    ],
+)
+def test_password_strength(password, expected):
+    assert password_strength(password) == expected
+```
+
