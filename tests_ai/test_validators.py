@@ -37,3 +37,18 @@ def test_password_strength_specification(password, expected):
 
 # ТОДРУУЛАХ АСУУЛТ: test.com-ийн дэд домэйн (sub.test.com) болон том/жижиг
 # үсгийн ялгаатай домэйныг (Test.com) мөн хориглох ёстой юу?
+
+# --- Өөрөө нэмсэн (AI биш): спецификаци тодорхойгүй тохиолдлуудад сонгосон тайлбар ---
+# A@TEST.COM: домэйн нэр том/жижиг үсэг ялгахгүй (DNS стандарт) тул test.com домэйн мөн -> False.
+# a@.com: дүрэм 2 "'@'-ийн дараа дор хаяж нэг '.'" -> '.com' хангана; спецификацид байхгүй
+#         нэмэлт дүрэм зохиохгүйн тулд үг үсгээр нь уншив -> True.
+@pytest.mark.parametrize(
+    ("email", "expected"),
+    [
+        ("A@TEST.COM", False),
+        ("a@Test.Com", False),
+        ("a@.com", True),
+    ],
+)
+def test_is_valid_email_ambiguous_choices(email, expected):
+    assert is_valid_email(email) is expected
