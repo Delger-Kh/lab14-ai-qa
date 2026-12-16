@@ -1,0 +1,47 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /mnt/d/Codings/2026/F.CSA313/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /mnt/d/Codings/2026/F.CSA313/lab14-ai-qa
+configfile: pyproject.toml
+testpaths: tests_ai, test_check_staff.py
+collecting ... collected 37 items
+
+tests_ai/test_validators.py::test_is_valid_email_specification[a@b.co-True] PASSED [  2%]
+tests_ai/test_validators.py::test_is_valid_email_specification[first.last@example.org-True] PASSED [  5%]
+tests_ai/test_validators.py::test_is_valid_email_specification[plainaddress-False] PASSED [  8%]
+tests_ai/test_validators.py::test_is_valid_email_specification[a@@b.co-False] PASSED [ 10%]
+tests_ai/test_validators.py::test_is_valid_email_specification[@b.co-False] PASSED [ 13%]
+tests_ai/test_validators.py::test_is_valid_email_specification[a@bco-False] PASSED [ 16%]
+tests_ai/test_validators.py::test_is_valid_email_specification[a@test.com-False] PASSED [ 18%]
+tests_ai/test_validators.py::test_is_valid_email_specification[a@sub.test.com-True] PASSED [ 21%]
+tests_ai/test_validators.py::test_password_strength_specification[Abc1234-weak] PASSED [ 24%]
+tests_ai/test_validators.py::test_password_strength_specification[Abc12345-strong] PASSED [ 27%]
+tests_ai/test_validators.py::test_password_strength_specification[abcdefgh-medium] PASSED [ 29%]
+tests_ai/test_validators.py::test_password_strength_specification[12345678-medium] PASSED [ 32%]
+tests_ai/test_validators.py::test_password_strength_specification[!!!!!!!!-medium] PASSED [ 35%]
+tests_ai/test_validators.py::test_password_strength_specification[abcdefg1-strong] PASSED [ 37%]
+tests_ai/test_validators.py::test_is_valid_email_ambiguous_choices[A@TEST.COM-False] PASSED [ 40%]
+tests_ai/test_validators.py::test_is_valid_email_ambiguous_choices[a@Test.Com-False] PASSED [ 43%]
+tests_ai/test_validators.py::test_is_valid_email_ambiguous_choices[a@.com-True] PASSED [ 45%]
+test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [ 48%]
+test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [ 51%]
+test_check_staff.py::test_u2_same_id_different_person_is_found PASSED    [ 54%]
+test_check_staff.py::test_u2_same_id_same_person_is_not_u2 PASSED        [ 56%]
+test_check_staff.py::test_c1_empty_and_placeholder_required_fields_are_found PASSED [ 59%]
+test_check_staff.py::test_c2_placeholder_in_optional_field_incl_latin_v_typo PASSED [ 62%]
+test_check_staff.py::test_completeness_clean_and_empty_optional_is_ok PASSED [ 64%]
+test_check_staff.py::test_validity_email_formats_are_found PASSED        [ 67%]
+test_check_staff.py::test_validity_dates_phone_room_are_found PASSED     [ 70%]
+test_check_staff.py::test_validity_clean_and_boundaries_are_not_flagged PASSED [ 72%]
+test_check_staff.py::test_validity_skips_placeholders PASSED             [ 75%]
+test_check_staff.py::test_consistency_latin_letters_and_spaces_in_names_are_found PASSED [ 78%]
+test_check_staff.py::test_consistency_controlled_lists_are_found PASSED  [ 81%]
+test_check_staff.py::test_consistency_clean_and_hyphenated_name_is_ok PASSED [ 83%]
+test_check_staff.py::test_accuracy_unknown_unit_and_name_mismatch_are_found PASSED [ 86%]
+test_check_staff.py::test_accuracy_latin_homoglyph_in_unit_name_is_found PASSED [ 89%]
+test_check_staff.py::test_accuracy_clean_rows_match_reference PASSED     [ 91%]
+test_check_staff.py::test_t1_stale_record_is_found PASSED                [ 94%]
+test_check_staff.py::test_t1_boundary_2024_09_01_is_not_stale PASSED     [ 97%]
+test_check_staff.py::test_k_anonymity_unique_combination_is_found PASSED [100%]
+
+============================== 37 passed in 0.56s ==============================
